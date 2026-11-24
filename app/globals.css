@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
+/* `dark:` variant follows the .dark class set by the theme switcher. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens — Shyamal Talukder (HomeV4)
+ *
+ * Colour follows a 60 · 30 · 10 split in both themes:
+ *   60%  canvas — page background, light/dark cells, rows   (theme-aware)
+ *   30%  ink    — deep forest green: text + dark blocks      (blocks constant, text theme-aware as `fg`)
+ *   10%  accent — lime: CTAs, highlights, markers            (constant; swap here to re-theme)
+ *
+ * Brand colours below are constant. Theme-aware tokens are defined as CSS
+ * variables on :root / .dark further down. The default Tailwind palette is
+ * cleared so only these colours can be used.
+ */
+@theme {
+  --color-*: initial;
+
+  /* brand — constant in both themes */
+  --color-ink: #0e3b34; /* dark blocks; text on lime */
+  --color-paper: #eef2f0; /* light text on ink blocks */
+  --color-white: #ffffff;
+  --color-sage: #8fb3a8;
+  --color-sage-light: #a9c6bd;
+  --color-fog: #cfdcd7; /* body text on ink */
+  --color-fog-muted: #b9cbc5; /* labels on ink */
+  --color-accent: #d4f25a;
+  --color-accent-hover: #c3e63f;
+  --color-line-inverse: rgb(238 242 240 / 0.14); /* hairlines on ink */
+
+  /* breakpoints from the design (720px / 1080px) */
+  --breakpoint-md: 45rem;
+  --breakpoint-lg: 67.5rem;
+
+  /* tracking */
+  --tracking-label: 0.06em;
+  --tracking-nav: 0.04em;
+  --tracking-display: -0.06em; /* oversized display numerals & monograms */
+
+  /* type scale — body copy keeps the 1.6 rhythm of the design */
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.6;
+  --text-lg--line-height: 1.6;
+  --text-2xl--line-height: 1.6;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.6;
+
+  --text-hero: clamp(48px, 6.2vw, 88px);
+  --text-hero--line-height: 0.96;
+  --text-hero--letter-spacing: -0.045em;
+
+  --text-h2: clamp(34px, 3.8vw, 52px);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.04em;
+
+  --text-cta: clamp(44px, 6vw, 84px);
+  --text-cta--line-height: 0.98;
+  --text-cta--letter-spacing: -0.045em;
+
+  --text-wordmark: clamp(72px, 15.5vw, 212px);
+  --text-wordmark--line-height: 0.8;
+  --text-wordmark--letter-spacing: -0.06em;
+}
+
+/* Theme-aware colours: light (default) and dark (.dark on <html>). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #eef2f0;
+  --canvas-hover: #e2eae6;
+  --raised: #ffffff;
+  --mist: #dce6e2;
+  --fg: #0e3b34;
+  --fg-soft: #33504a;
+  --fg-muted: #4a5f59;
+  --line: rgb(14 59 52 / 0.16);
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0a1714;
+  --canvas-hover: #11221e;
+  --raised: #0e1f1b;
+  --mist: #13302a;
+  --fg: #e4ece8;
+  --fg-soft: #b3c4be;
+  --fg-muted: #8ca29a;
+  --line: rgb(228 236 232 / 0.12);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-canvas-hover: var(--canvas-hover);
+  --color-raised: var(--raised);
+  --color-mist: var(--mist);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Font families come from next/font (see app/layout.tsx). */
+@theme inline {
+  --font-sans: var(--font-manrope), system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/*
+ * Skip layout & paint for off-screen sections until they near the viewport.
+ * HTML stays in the page (SEO-safe); `auto` remembers each section's real
+ * height once rendered so the scrollbar doesn't jump.
+ */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@layer base {
+  /* keep anchor targets clear of the sticky mobile header */
+  html {
+    @apply scroll-pt-17 lg:scroll-pt-0;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base/[1.6] text-fg antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    @apply bg-accent text-ink;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Theme switch: the new theme is revealed by a circle clip (see ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
