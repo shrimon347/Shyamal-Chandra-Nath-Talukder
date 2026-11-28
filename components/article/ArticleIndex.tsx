@@ -11,6 +11,7 @@ import {
     getArticles,
     type ArticleKind,
 } from "@/lib/articles";
+import { getContent } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { hoverMuted } from "@/lib/styles";
 
@@ -42,8 +43,9 @@ const collectionCopy = {
     }
 >;
 
-export function ArticleIndex({ kind }: { kind: ArticleKind }) {
-    const articles = getArticles(kind);
+export async function ArticleIndex({ kind }: { kind: ArticleKind }) {
+    const [{ sections }, articles] = await Promise.all([getContent(), getArticles(kind)]);
+    const index = sections[kind].index;
     const copy = collectionCopy[kind];
     const config = articleKinds[kind];
 
@@ -54,7 +56,7 @@ export function ArticleIndex({ kind }: { kind: ArticleKind }) {
                     {copy.eyebrow}
                 </Cell>
                 <Cell span={8} className="px-6 py-5 font-mono text-[13px] tracking-label text-fg-muted">
-                    {config.index} / {String(articles.length).padStart(2, "0")} ITEMS
+                    {index} / {String(articles.length).padStart(2, "0")} ITEMS
                 </Cell>
 
                 <Cell
@@ -98,7 +100,7 @@ export function ArticleIndex({ kind }: { kind: ArticleKind }) {
             </Grid>
 
             <Grid aria-label={copy.eyebrow} className="border-b border-line">
-                <SectionIndex>{config.index}</SectionIndex>
+                <SectionIndex>{index}</SectionIndex>
                 <Cell span={8} className="px-6 py-5 font-mono text-[13px] tracking-label text-fg-muted">
                     SELECT AN ITEM TO EXPLORE
                 </Cell>

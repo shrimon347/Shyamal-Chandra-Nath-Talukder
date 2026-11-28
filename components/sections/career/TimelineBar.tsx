@@ -7,7 +7,7 @@
 import { m, type Variants } from "framer-motion";
 
 import { cn } from "@/lib/cn";
-import { timeline } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import { EASE_OUT, staggerContainer, viewportOnce } from "@/lib/motion";
 
 const segment: Variants = {
@@ -20,25 +20,27 @@ const label: Variants = {
     show: { opacity: 1, x: 0, transition: { duration: 0.5, delay: 0.25, ease: EASE_OUT } },
 };
 
-export function TimelineBar() {
+const colorClass = { sage: "bg-sage", sageLight: "bg-sage-light", paper: "bg-paper", white: "bg-white" } as const;
+
+export function TimelineBar({ segments, label: ariaLabel }: { segments: Content["timeline"]; label: string }) {
     return (
         <m.div
             role="img"
-            aria-label="Timeline: BEPZA from November 2004 to September 2018, then IIFC from September 2018 to present"
+            aria-label={ariaLabel}
             initial="hidden"
             whileInView="show"
             viewport={viewportOnce}
             variants={staggerContainer(0.35)}
             className="flex h-18 gap-px border border-paper/30 bg-ink"
         >
-            {timeline.map((item) => (
+            {segments.map((item) => (
                 <m.div
-                    key={item.label}
+                    key={item.id}
                     variants={segment}
-                    style={{ flex: item.weight }}
+                    style={{ flex: item.months }}
                     className={cn(
                         "flex items-center overflow-hidden px-2 text-2xs font-bold whitespace-nowrap text-ink md:px-3.5 md:text-[13px]",
-                        item.className,
+                        colorClass[item.color],
                     )}
                 >
                     <m.span variants={label}>{item.label}</m.span>

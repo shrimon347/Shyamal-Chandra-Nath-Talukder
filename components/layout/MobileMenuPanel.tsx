@@ -9,17 +9,18 @@ import { ArrowUpRight, X } from "lucide-react";
 
 import { SectionLink } from "@/components/layout/SectionLink";
 import { Tick } from "@/components/ui/Tick";
-import { navItems } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import { EASE_IN_OUT, EASE_OUT, staggerContainer } from "@/lib/motion";
 
 type MobileMenuPanelProps = {
+    items: Content["navItems"];
     /** Close the menu (used by the ✕ button). */
     onClose: () => void;
     /** Resume scrolling and close (used by links, so the anchor scroll works). */
     onNavigate: () => void;
 };
 
-export function MobileMenuPanel({ onClose, onNavigate }: MobileMenuPanelProps) {
+export function MobileMenuPanel({ items, onClose, onNavigate }: MobileMenuPanelProps) {
     return (
         <m.div
             id="mobile-menu"
@@ -48,8 +49,9 @@ export function MobileMenuPanel({ onClose, onNavigate }: MobileMenuPanelProps) {
             <nav aria-label="Mobile" className="relative flex-1">
                 <Tick accent className="top-4 right-4" />
                 <m.ul initial="hidden" animate="show" variants={staggerContainer(0.06, 0.25)}>
-                    {navItems.map((item) => {
-                        const [index, label] = item.label.split("/");
+                    {items.map((item) => {
+                        // Labels look like "01/ABOUT"; one without a slash shows as the name only.
+                        const [index, label] = item.label.includes("/") ? item.label.split("/", 2) : ["", item.label];
                         return (
                             <m.li
                                 key={item.href}

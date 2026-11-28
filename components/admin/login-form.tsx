@@ -1,6 +1,7 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useEffect } from "react"
+import { toast } from "sonner"
 import { cn } from "cn"
 
 import { login } from "@/app/admin/actions"
@@ -19,12 +20,17 @@ import {
   FieldLabel,
 } from "@/components/admin/ui/field"
 import { Input } from "@/components/admin/ui/input"
+import { Spinner } from "@/components/admin/ui/spinner"
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
   const [state, action, pending] = useActionState(login, undefined)
+
+  useEffect(() => {
+    if (state?.error) toast.error(state.error)
+  }, [state])
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -60,7 +66,13 @@ export function LoginForm({
               </Field>
               <Field>
                 <Button type="submit" disabled={pending}>
-                  {pending ? "Signing in…" : "Login"}
+                  {pending ? (
+                    <>
+                      <Spinner /> Logging in…
+                    </>
+                  ) : (
+                    "Log in"
+                  )}
                 </Button>
               </Field>
             </FieldGroup>

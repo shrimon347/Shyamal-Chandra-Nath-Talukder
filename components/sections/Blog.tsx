@@ -4,14 +4,18 @@ import { ArrowRight } from "lucide-react";
 import { Cell } from "@/components/ui/Cell";
 import { Grid } from "@/components/ui/Grid";
 import { SectionIndex, SectionTitle } from "@/components/ui/Section";
-import { articleHref, articleKinds, blogPosts } from "@/lib/articles";
+import { articleHref, getArticles } from "@/lib/articles";
+import { getContent } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { hoverMuted } from "@/lib/styles";
 
-export function Blog() {
+export async function Blog() {
+    const [{ sections }, blogPosts] = await Promise.all([getContent(), getArticles("blog")]);
+    const heading = sections.blog;
+
     return (
         <Grid id="blog" className="border-b border-line">
-            <SectionIndex>{articleKinds.blog.index}</SectionIndex>
+            <SectionIndex>{heading.index}</SectionIndex>
             <SectionTitle
                 action={
                     <Link
@@ -23,7 +27,7 @@ export function Blog() {
                     </Link>
                 }
             >
-                Notes on economics &amp; policy
+                {heading.title}
             </SectionTitle>
 
             {blogPosts.map((post) => (

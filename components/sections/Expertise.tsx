@@ -3,7 +3,7 @@ import { Cell } from "@/components/ui/Cell";
 import { Grid } from "@/components/ui/Grid";
 import { SectionIndex, SectionTitle } from "@/components/ui/Section";
 import { cn } from "@/lib/cn";
-import { expertise, type Tone } from "@/lib/content";
+import { getContent, type Tone } from "@/lib/content";
 import { hoverIconTile, hoverMuted, iconPop } from "@/lib/styles";
 
 /** Per-tone colours for the number, icon tile and body copy of a card. */
@@ -13,17 +13,20 @@ const toneStyles: Record<Tone, { number: string; icon: string; body: string }> =
     accent: { number: "", icon: "bg-ink text-accent", body: "" },
 };
 
-export function Expertise() {
+export async function Expertise() {
+    const { sections, expertise } = await getContent();
+    const heading = sections.expertise;
+
     return (
         <Grid id="expertise" className="cv-auto border-b border-line">
-            <SectionIndex>02/EXPERTISE</SectionIndex>
-            <SectionTitle>What he brings to the table</SectionTitle>
+            <SectionIndex>{heading.index}</SectionIndex>
+            <SectionTitle>{heading.title}</SectionTitle>
 
             {expertise.map((item, index) => {
                 const styles = toneStyles[item.tone];
                 return (
                     <Cell
-                        key={item.title}
+                        key={item.id}
                         span={4}
                         tone={item.tone}
                         interactive={item.tone === "paper"}

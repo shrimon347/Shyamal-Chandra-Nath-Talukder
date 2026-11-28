@@ -5,7 +5,7 @@ import { Grid } from "@/components/ui/Grid";
 import { SectionIndex, SectionTitle } from "@/components/ui/Section";
 import { Tick } from "@/components/ui/Tick";
 import { cn } from "@/lib/cn";
-import { employers, type Employer } from "@/lib/content";
+import { getContent, type Employer } from "@/lib/content";
 
 const mono = "font-mono text-xs text-fg-muted";
 
@@ -32,7 +32,7 @@ function EmployerColumn({ employer, isLast }: { employer: Employer; isLast: bool
             <RevealGroup stagger={0.12} delay={0.15}>
                 {employer.roles.map((role) => (
                     <Reveal
-                        key={role.title}
+                        key={role.id}
                         variant="slideLeft"
                         className={cn(
                             "border-b border-line px-6 py-5.5 transition-colors duration-200 hover:bg-canvas-hover",
@@ -57,12 +57,17 @@ function EmployerColumn({ employer, isLast }: { employer: Employer; isLast: bool
     );
 }
 
-export function Career() {
+export async function Career() {
+    const { site, sections, timeline, employers } = await getContent();
+    const heading = sections.career;
+    // Employers are listed newest first; the timeline reads oldest → newest.
+    const chronological = [...employers].reverse();
+
     return (
         <section id="career" className="cv-auto border-b border-line">
             <Grid as="div" className="border-b border-line">
-                <SectionIndex>03/CAREER</SectionIndex>
-                <SectionTitle>From export zones to infrastructure reform</SectionTitle>
+                <SectionIndex>{heading.index}</SectionIndex>
+                <SectionTitle>{heading.title}</SectionTitle>
             </Grid>
 
             <div className="relative flex flex-col gap-3.5 bg-ink px-5 py-8 text-paper md:px-8 md:py-9">
@@ -70,20 +75,32 @@ export function Career() {
                 <Tick accent className="-top-1.5 -right-1.5" />
 
                 <div className="flex justify-between font-mono text-xs tracking-label text-fog-muted">
-                    <span>NOV 2004</span>
-                    <span className="hidden md:inline">22 YEARS · 5 ROLES · 2 INSTITUTIONS</span>
-                    <span>NOW</span>
+                    <span>{site.careerStart}</span>
+                    <span className="hidden md:inline">{site.careerSummary}</span>
+                    <span>{site.careerEnd}</span>
                 </div>
-                <TimelineBar />
+                <TimelineBar
+                    segments={timeline}
+                    label={`Career timeline from ${site.careerStart} to ${site.careerEnd}: ${chronological
+                        .map((employer) => `${employer.short}, ${employer.duration}`)
+                        .join(", then ")}`}
+                />
                 <div className="flex gap-px font-mono text-xs text-fog-muted">
-                    <span className="flex-167 pt-1.5">BEPZA · 13 YRS 11 MOS</span>
-                    <span className="flex-99 pt-1.5 text-accent">IIFC · 8 YRS 3 MOS</span>
+                    {chronological.map((employer, index) => (
+                        <span
+                            key={employer.id}
+                            style={{ flex: employer.months }}
+                            className={cn("pt-1.5", index === chronological.length - 1 && "text-accent")}
+                        >
+                            {employer.short} · {employer.duration}
+                        </span>
+                    ))}
                 </div>
             </div>
 
             <Grid as="div" className="border-t border-line">
                 {employers.map((employer, index) => (
-                    <EmployerColumn key={employer.short} employer={employer} isLast={index === employers.length - 1} />
+                    <EmployerColumn key={employer.id} employer={employer} isLast={index === employers.length - 1} />
                 ))}
             </Grid>
         </section>

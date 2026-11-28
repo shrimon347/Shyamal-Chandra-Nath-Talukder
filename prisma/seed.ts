@@ -4,8 +4,7 @@
  */
 import "dotenv/config";
 import { db } from "../lib/db";
-import { blogPosts, researchArticles } from "../lib/articles";
-import { aboutFacts, contactFacts, education, employers, expertise, heroStats, LINKEDIN_URL, skills, timeline } from "../lib/content";
+import { aboutFacts, blogPosts, contactFacts, education, employers, expertise, heroStats, LINKEDIN_URL, researchArticles, skills, timeline } from "./seed-data";
 
 const timelineColor = { "bg-sage": "sage", "bg-sage-light": "sageLight", "bg-paper": "paper", "bg-white": "white" } as const;
 const employerDuration: Record<string, { duration: string; months: number }> = {

@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, IBM_Plex_Mono, Manrope } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
+import { getContent } from "@/lib/content";
 import { themeInitScript } from "@/lib/theme";
 
 const bricolage = Bricolage_Grotesque({
@@ -25,11 +26,10 @@ const plexMono = IBM_Plex_Mono({
     display: "swap",
 });
 
-export const metadata: Metadata = {
-    title: "Shyamal Chandra Nath Talukder — Economist",
-    description:
-        "Economic and econometric modeling, data analysis and macroeconomic research — applied to trade, investment and public-policy reform in Bangladesh.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const { site } = await getContent();
+    return { title: site.seoTitle, description: site.seoDescription };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (

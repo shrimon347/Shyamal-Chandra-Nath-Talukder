@@ -5,13 +5,17 @@ import { Cell } from "@/components/ui/Cell";
 import { Grid } from "@/components/ui/Grid";
 import { SectionIndex, SectionTitle } from "@/components/ui/Section";
 import { Tick } from "@/components/ui/Tick";
-import { articleHref, articleKinds, researchArticles } from "@/lib/articles";
+import { articleHref, getArticles } from "@/lib/articles";
+import { getContent } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
-export function Research() {
+export async function Research() {
+    const [{ site, sections }, researchArticles] = await Promise.all([getContent(), getArticles("research")]);
+    const heading = sections.research;
+
     return (
         <Grid id="research" className="cv-auto border-b border-line">
-            <SectionIndex>{articleKinds.research.index}</SectionIndex>
+            <SectionIndex>{heading.index}</SectionIndex>
             <SectionTitle
                 action={
                     <Link
@@ -23,7 +27,7 @@ export function Research() {
                     </Link>
                 }
             >
-                CURRENT WORK &amp; WRITING
+                {heading.title}
             </SectionTitle>
 
             <Cell span={7} className="flex flex-col">
@@ -63,11 +67,10 @@ export function Research() {
                 <Tick className="-top-1.5 -left-1.5" />
                 <Quote aria-hidden="true" className="size-10" strokeWidth={2.25} />
                 <p className="font-display text-[26px] leading-[1.2] font-semibold tracking-[-0.02em]">
-                    [A short statement on how economics should serve policy — in
-                    his own words.]
+                    {site.quoteText}
                 </p>
                 <div className="font-mono text-xs">
-                    — SHYAMAL C. N. TALUKDER
+                    {site.quoteAuthor}
                 </div>
             </Cell>
         </Grid>

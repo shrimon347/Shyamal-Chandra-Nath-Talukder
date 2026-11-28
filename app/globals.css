@@ -148,9 +148,10 @@
 }
 
 /*
- * Admin panel (shadcn/ui). shadcn's tokens are mapped onto the site's own
- * palette and live only inside `.admin`, so the public site is untouched.
- * Utilities read `var(--color-*)`, so overriding a variable inside `.admin` is enough.
+ * Admin panel (shadcn/ui). shadcn's tokens are mapped onto the site's own palette.
+ * They are set on `body:has(.admin)`, i.e. only on admin pages, so the public site
+ * is untouched while dialogs, menus and sheets (portalled into <body>) still get them.
+ * Utilities read `var(--color-*)`, so overriding a variable there is enough.
  */
 @theme inline {
   --color-black: #000;
@@ -182,7 +183,7 @@
   --font-heading: var(--font-display);
 }
 
-.admin {
+body:has(.admin) {
   --background: var(--canvas);
   --foreground: var(--fg);
   --card: var(--raised);
@@ -219,36 +220,39 @@
   --sidebar-border: var(--color-line-inverse);
   --sidebar-ring: var(--color-accent-lime);
   --color-accent-lime: #d4f25a;
+  @apply bg-background text-foreground;
+}
+
+.admin {
   @apply min-h-dvh bg-background font-sans text-foreground;
 }
 
-.dark .admin {
+.dark body:has(.admin) {
   --ring: var(--color-accent-lime);
   --destructive: oklch(0.704 0.191 22.216);
 }
 
 /* Inside ink blocks the site's `accent` is lime again (Tick, text-accent), as on the landing page. */
-.admin .bg-ink {
+body:has(.admin) .bg-ink {
   --color-accent: var(--color-accent-lime);
 }
 
 @layer base {
-  .admin,
-  .admin * {
+  body:has(.admin) * {
     @apply border-border outline-ring/50;
   }
 
   /* The landing page's type system: display headings, mono uppercase labels. */
-  .admin :is(h1, h2, h3, [data-slot="card-title"], [data-slot="dialog-title"], [data-slot="sheet-title"], [data-slot="alert-dialog-title"]) {
+  body:has(.admin) :is(h1, h2, h3, [data-slot="card-title"], [data-slot="dialog-title"], [data-slot="sheet-title"], [data-slot="alert-dialog-title"]) {
     @apply font-display tracking-[-0.02em];
   }
-  .admin :is([data-slot="field-label"], [data-slot="label"], [data-slot="table-head"], [data-slot="badge"], [data-slot="sidebar-group-label"], [data-slot="breadcrumb-list"]) {
+  body:has(.admin) :is([data-slot="field-label"], [data-slot="label"], [data-slot="table-head"], [data-slot="badge"], [data-slot="sidebar-group-label"], [data-slot="breadcrumb-list"]) {
     @apply font-mono tracking-label uppercase;
   }
-  .admin :is([data-slot="field-label"], [data-slot="label"], [data-slot="table-head"]) {
+  body:has(.admin) :is([data-slot="field-label"], [data-slot="label"], [data-slot="table-head"]) {
     @apply text-xs;
   }
-  .admin [data-slot="button"] {
+  body:has(.admin) [data-slot="button"] {
     @apply font-semibold;
   }
 }

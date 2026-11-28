@@ -21,6 +21,7 @@ import {
 } from "@/components/admin/ui/alert-dialog";
 import { Badge } from "@/components/admin/ui/badge";
 import { Button } from "@/components/admin/ui/button";
+import { Spinner } from "@/components/admin/ui/spinner";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/admin/ui/dialog";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/admin/ui/sheet";
 import type { Block } from "@/lib/admin/parse";
@@ -43,7 +44,7 @@ export function RecordDialog({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="flex max-h-[90dvh] flex-col sm:max-w-2xl">
+            <DialogContent className="flex max-h-[90dvh] flex-col gap-5 p-6 sm:max-w-3xl">
                 <DialogHeader>
                     <DialogTitle>{isNew ? `Add to ${singular}` : `Edit ${singular}`}</DialogTitle>
                     <DialogDescription>{table.description}</DialogDescription>
@@ -59,7 +60,7 @@ export function RecordDialog({
                         scroll
                         onSuccess={() => {
                             onOpenChange(false);
-                            toast.success(isNew ? "Added." : "Saved.");
+                            toast.success(isNew ? "Added." : "Changes saved.");
                             router.refresh();
                         }}
                         actions={<DialogClose render={<Button type="button" variant="outline" />}>Cancel</DialogClose>}
@@ -113,7 +114,7 @@ function DetailValue({ value, relation }: { value: unknown; relation?: { value: 
 export function RecordSheet({ table, open, onOpenChange, row, relations }: Common & { row: Row | null; relations: Relations }) {
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
-            <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
+            <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
                 <SheetHeader>
                     <SheetTitle>{table.label}</SheetTitle>
                     <SheetDescription>{table.description}</SheetDescription>
@@ -166,7 +167,13 @@ export function DeleteDialog({ table, open, onOpenChange, id, label }: Common & 
                 <AlertDialogFooter>
                     <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
                     <Button variant="destructive" onClick={confirm} disabled={pending}>
-                        {pending ? "Deleting…" : "Delete"}
+                        {pending ? (
+                            <>
+                                <Spinner /> Deleting…
+                            </>
+                        ) : (
+                            "Delete"
+                        )}
                     </Button>
                 </AlertDialogFooter>
             </AlertDialogContent>

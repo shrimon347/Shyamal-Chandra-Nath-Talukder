@@ -15,19 +15,17 @@ export function SingleRecordForm({ tableKey, values }: { tableKey: TableKey; val
     return (
         <div className="flex flex-col gap-4">
             <PageHeader index={pad(Object.keys(tables).indexOf(tableKey) + 1)} name={table.group} title={table.label} description={table.description} />
-            <div className="max-w-3xl border bg-background p-5 md:p-8">
-                <RecordForm
-                    tableKey={tableKey}
-                    id="1"
-                    fields={table.fields}
-                    values={values}
-                    relations={{}}
-                    onSuccess={() => {
-                        toast.success("Saved.");
-                        router.refresh();
-                    }}
-                />
-            </div>
+            <RecordForm
+                tableKey={tableKey}
+                id="1"
+                fields={table.fields}
+                values={values}
+                relations={{}}
+                onSuccess={() => {
+                    toast.success("Changes saved.");
+                    router.refresh();
+                }}
+            />
         </div>
     );
 }

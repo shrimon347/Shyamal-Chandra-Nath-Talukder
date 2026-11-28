@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
 import { AppSidebar } from "@/components/admin/app-sidebar";
-import { PageSkeleton } from "@/components/admin/page-skeleton";
+import { PageLoading } from "@/components/admin/page-loading";
 import { SiteHeader } from "@/components/admin/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/admin/ui/sidebar";
 import { requireUser } from "@/lib/auth";
@@ -18,7 +18,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
             <SidebarInset>
                 <SiteHeader />
                 <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-                    <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
+                    <Suspense fallback={<PageLoading />}>{children}</Suspense>
                 </div>
             </SidebarInset>
         </SidebarProvider>

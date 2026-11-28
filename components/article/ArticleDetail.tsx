@@ -11,6 +11,7 @@ import { Grid } from "@/components/ui/Grid";
 import { SectionIndex } from "@/components/ui/Section";
 import { Tick } from "@/components/ui/Tick";
 import { articleHref, articleKinds, getArticles, headingId, type Article } from "@/lib/articles";
+import { getContent } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { hoverMuted } from "@/lib/styles";
 
@@ -18,10 +19,12 @@ const monoLabel = "font-mono text-[13px] tracking-label";
 const backLink = "group/back inline-flex items-center gap-2 underline-offset-4 hover:underline";
 const backIcon = "size-4 transition-transform duration-200 group-hover/back:-translate-x-1";
 
-export function ArticleDetail({ article }: { article: Article }) {
+export async function ArticleDetail({ article }: { article: Article }) {
     const kind = articleKinds[article.kind];
+    const [{ sections }, all] = await Promise.all([getContent(), getArticles(article.kind)]);
+    const index = sections[article.kind].index;
     const headings = article.body.filter((block) => block.type === "h2");
-    const related = getArticles(article.kind).filter((item) => item.slug !== article.slug);
+    const related = all.filter((item) => item.slug !== article.slug);
 
     return (
         <>
@@ -45,7 +48,7 @@ export function ArticleDetail({ article }: { article: Article }) {
                     <Tick accent className="top-4 left-4" />
                     <Tick accent className="top-4 right-4" />
                     <div className={cn("text-fog-muted", monoLabel)}>
-                        {kind.index} — {article.meta}
+                        {index} — {article.meta}
                     </div>
                     <div className="flex flex-col gap-6">
                         <h1 className="font-display text-cta font-bold">{article.title}</h1>

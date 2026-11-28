@@ -2,7 +2,7 @@ import { Cell } from "@/components/ui/Cell";
 import { Grid } from "@/components/ui/Grid";
 import { SectionIndex, SectionTitle } from "@/components/ui/Section";
 import { cn } from "@/lib/cn";
-import { education, type Degree } from "@/lib/content";
+import { getContent, type Degree } from "@/lib/content";
 import { hoverMuted } from "@/lib/styles";
 
 const card = "flex min-h-75 flex-col gap-3 p-7";
@@ -32,17 +32,20 @@ function CompletedDegree({ degree }: { degree: Degree }) {
     );
 }
 
-export function Education() {
+export async function Education() {
+    const { sections, education } = await getContent();
+    const heading = sections.education;
+
     return (
         <Grid id="education" className="cv-auto border-b border-line">
-            <SectionIndex>04/EDUCATION</SectionIndex>
-            <SectionTitle>A lifelong student of economics</SectionTitle>
+            <SectionIndex>{heading.index}</SectionIndex>
+            <SectionTitle>{heading.title}</SectionTitle>
 
             {education.map((degree) =>
                 degree.inProgress ? (
-                    <CurrentDegree key={degree.title} degree={degree} />
+                    <CurrentDegree key={degree.id} degree={degree} />
                 ) : (
-                    <CompletedDegree key={degree.title} degree={degree} />
+                    <CompletedDegree key={degree.id} degree={degree} />
                 ),
             )}
         </Grid>

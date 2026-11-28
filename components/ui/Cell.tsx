@@ -4,7 +4,7 @@
  * A single grid cell. Handles column span, surface tone, the "invert on
  * hover" behaviour of interactive cards, and optional 3D tilt / hover lift.
  */
-import { m, useSpring, type MotionStyle } from "framer-motion";
+import { m, useSpring, type MotionProps, type MotionStyle } from "framer-motion";
 
 import { useShouldReduceMotion } from "@/components/motion/useShouldReduceMotion";
 import { cn } from "@/lib/cn";
@@ -34,6 +34,14 @@ const tones = {
 const MAX_TILT = 6;
 const tiltSpring = { stiffness: 250, damping: 20 };
 
+/**
+ * Perspective only while the cell is actually moved. A permanent `perspective()`
+ * puts the cell on its own GPU layer, whose pixel rounding can cover the 1px
+ * hairline beside it; at rest the cell now has no transform at all.
+ */
+const tiltTransform: MotionProps["transformTemplate"] = (_, generated) =>
+    generated ? `perspective(1000px) ${generated}` : "none";
+
 type CellProps = {
     as?: "div" | "article";
     span?: keyof typeof spans;
@@ -51,6 +59,7 @@ type CellProps = {
 
 type CellBaseProps = Omit<CellProps, "tilt"> & {
     style?: MotionStyle;
+    transformTemplate?: MotionProps["transformTemplate"];
     onPointerMove?: (e: React.PointerEvent<HTMLElement>) => void;
     onPointerLeave?: () => void;
 };
@@ -111,7 +120,8 @@ function TiltCell(props: Omit<CellProps, "tilt">) {
     return (
         <CellBase
             {...props}
-            style={{ rotateX, rotateY, transformPerspective: 1000 }}
+            style={{ rotateX, rotateY }}
+            transformTemplate={tiltTransform}
             onPointerMove={onPointerMove}
             onPointerLeave={onPointerLeave}
         />

@@ -12,12 +12,14 @@ import { AnimatePresence } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { Menu } from "lucide-react";
 
+import type { Content } from "@/lib/content";
+
 const loadPanel = () => import("@/components/layout/MobileMenuPanel");
 const MobileMenuPanel = dynamic(() => loadPanel().then((mod) => mod.MobileMenuPanel), { ssr: false });
 
 const DESKTOP_QUERY = "(min-width: 67.5rem)";
 
-export function MobileMenu() {
+export function MobileMenu({ items }: { items: Content["navItems"] }) {
     const [open, setOpen] = useState(false);
     const lenis = useLenis();
 
@@ -64,7 +66,7 @@ export function MobileMenu() {
             </button>
 
             <AnimatePresence>
-                {open && <MobileMenuPanel key="mobile-menu" onClose={() => setOpen(false)} onNavigate={navigate} />}
+                {open && <MobileMenuPanel key="mobile-menu" items={items} onClose={() => setOpen(false)} onNavigate={navigate} />}
             </AnimatePresence>
         </>
     );

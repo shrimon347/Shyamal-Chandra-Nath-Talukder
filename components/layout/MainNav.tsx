@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { SectionLink } from "@/components/layout/SectionLink";
 import { cn } from "@/lib/cn";
-import { navItems } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
 const linkBase = cn(
     "relative flex min-h-17 flex-auto items-center justify-center transition-colors duration-200 focus-visible:outline-none",
@@ -16,13 +16,13 @@ const linkBase = cn(
     "hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100",
 );
 
-export function MainNav() {
+export function MainNav({ items }: { items: Content["navItems"] }) {
     return (
         <nav
             aria-label="Main"
             className="hidden flex-[999_1_560px] flex-wrap font-mono text-[13px] tracking-nav lg:flex"
         >
-            {navItems.map((item) => (
+            {items.map((item) => (
                 <SectionLink
                     key={item.href}
                     hash={item.href}

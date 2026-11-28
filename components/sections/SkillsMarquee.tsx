@@ -1,8 +1,10 @@
 import { MarqueeRow } from "@/components/motion/MarqueeRow";
-import { skills } from "@/lib/content";
+import { getContent } from "@/lib/content";
 
 /** Two counter-moving skill tickers that react to scroll speed and direction. */
-export function SkillsMarquee() {
+export async function SkillsMarquee() {
+    const { skills } = await getContent();
+
     return (
         <div role="region" aria-label="Skills" className="border-b border-line">
             <MarqueeRow
