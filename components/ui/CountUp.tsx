@@ -4,8 +4,8 @@
  * Counts from 0 to `value` once it scrolls into view.
  * Screen readers get the final value straight away.
  */
-import { useEffect, useRef } from "react";
 import { animate, useInView } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 import { useShouldReduceMotion } from "@/components/motion/useShouldReduceMotion";
 import { useIntro } from "@/components/providers/IntroProvider";
@@ -19,9 +19,15 @@ type CountUpProps = {
     delay?: number;
 };
 
-const format = (n: number, pad: number) => String(Math.round(n)).padStart(pad, "0");
+const format = (n: number, pad: number) =>
+    String(Math.round(n)).padStart(pad, "0");
 
-export function CountUp({ value, pad = 1, duration = 1.4, delay = 0 }: CountUpProps) {
+export function CountUp({
+    value,
+    pad = 1,
+    duration = 1.4,
+    delay = 0,
+}: CountUpProps) {
     const ref = useRef<HTMLSpanElement>(null);
     const inView = useInView(ref, { once: true });
     const reduceMotion = useShouldReduceMotion();

@@ -12,7 +12,19 @@ export function Research() {
     return (
         <Grid id="research" className="cv-auto border-b border-line">
             <SectionIndex>{articleKinds.research.index}</SectionIndex>
-            <SectionTitle>CURRENT WORK &amp; WRITING</SectionTitle>
+            <SectionTitle
+                action={
+                    <Link
+                        href="/research"
+                        className="inline-flex items-center gap-2 pb-1 font-mono text-xs tracking-label transition-colors hover:text-fg-muted"
+                    >
+                        VIEW ALL RESEARCH
+                        <ArrowUpRight aria-hidden="true" className="size-4" />
+                    </Link>
+                }
+            >
+                CURRENT WORK &amp; WRITING
+            </SectionTitle>
 
             <Cell span={7} className="flex flex-col">
                 {researchArticles.map((item) => (

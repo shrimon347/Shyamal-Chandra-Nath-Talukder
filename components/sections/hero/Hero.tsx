@@ -30,11 +30,11 @@ export function Hero() {
                 <Tick accent className="top-4 left-4" />
                 <Tick accent className="top-4 right-4" />
 
-                <div className="relative font-mono text-[13px] tracking-label text-fog-muted">
+                <div className="relative z-10 font-mono text-[13px] tracking-label text-fog-muted">
                     00/ SHYAMAL CHANDRA NATH TALUKDER — ECONOMIST
                 </div>
 
-                <RevealGroup stagger={0.12} delay={0.2} className="relative flex flex-col gap-6">
+                <RevealGroup stagger={0.12} delay={0.2} className="relative z-10 flex flex-col gap-6">
                     <HeroHeadline />
                     <Reveal as="p" className="max-w-145 text-lg text-fog">
                         Economic and econometric modeling, data analysis and macroeconomic research — applied to trade,
@@ -89,10 +89,12 @@ export function Hero() {
                 <div>
                     <Parallax
                         distance={-60}
-                        className="font-display text-[120px] leading-[0.8] font-extrabold tracking-display"
+                        className="font-display text-[120px] leading-[0.8] font-extrabold tracking-[-0.035em]"
                     >
-                        <CountUp value={22} duration={1.6} delay={0.3} />
-                        <span className="text-[64px]">+</span>
+                        <span className="inline-flex items-baseline gap-1.5">
+                            <CountUp value={22} duration={1.6} delay={0.3} />
+                            <span className="text-[64px]">+</span>
+                        </span>
                     </Parallax>
                     <div className="mt-3 font-bold">years in economic policy, trade &amp; investment</div>
                 </div>

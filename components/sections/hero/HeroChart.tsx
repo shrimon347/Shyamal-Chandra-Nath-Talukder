@@ -9,7 +9,7 @@ import { m } from "framer-motion";
 
 import { EASE_OUT } from "@/lib/motion";
 
-const svgClass = "pointer-events-none absolute right-0 bottom-0 left-0 h-[42%] w-full";
+const svgClass = "pointer-events-none absolute right-0 bottom-0 left-0 h-[24%] w-full";
 
 export function HeroChart() {
     return (

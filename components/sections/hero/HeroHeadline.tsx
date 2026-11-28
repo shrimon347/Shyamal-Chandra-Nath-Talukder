@@ -20,7 +20,7 @@ const highlight: Variants = {
 
 export function HeroHeadline() {
     return (
-        <m.h1 variants={staggerContainer(0.022)} className="font-display text-hero font-bold">
+        <m.h1 variants={staggerContainer(0.022)} className="font-display text-hero leading-[1.12] tracking-[.02em] font-bold">
             <span className="sr-only">Modeling the economy. Shaping policy reform.</span>
             <span aria-hidden="true">
                 <SplitPieces text="Modeling the economy." />

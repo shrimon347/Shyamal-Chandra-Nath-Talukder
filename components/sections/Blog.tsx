@@ -12,7 +12,19 @@ export function Blog() {
     return (
         <Grid id="blog" className="border-b border-line">
             <SectionIndex>{articleKinds.blog.index}</SectionIndex>
-            <SectionTitle>Notes on economics &amp; policy</SectionTitle>
+            <SectionTitle
+                action={
+                    <Link
+                        href="/blog"
+                        className="inline-flex items-center gap-2 pb-1 font-mono text-xs tracking-label transition-colors hover:text-fg-muted"
+                    >
+                        VIEW ALL POSTS
+                        <ArrowRight aria-hidden="true" className="size-4" />
+                    </Link>
+                }
+            >
+                Notes on economics &amp; policy
+            </SectionTitle>
 
             {blogPosts.map((post) => (
                 <Cell

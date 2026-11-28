@@ -26,8 +26,8 @@ export type Article = {
 };
 
 export const articleKinds = {
-    research: { label: "RESEARCH", index: "05/RESEARCH", backHref: "/#research", backLabel: "ALL RESEARCH" },
-    blog: { label: "BLOG", index: "06/BLOG", backHref: "/#blog", backLabel: "ALL POSTS" },
+    research: { label: "RESEARCH", index: "05/RESEARCH", backHref: "/research", backLabel: "ALL RESEARCH" },
+    blog: { label: "BLOG", index: "06/BLOG", backHref: "/blog", backLabel: "ALL POSTS" },
 } as const satisfies Record<ArticleKind, { label: string; index: string; backHref: string; backLabel: string }>;
 
 const researchBody: ArticleBlock[] = [

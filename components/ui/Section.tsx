@@ -36,10 +36,14 @@ export function SectionCaption({ children }: { children: React.ReactNode }) {
 }
 
 /** Right-hand headline cell that sits beside a `SectionIndex`. */
-export function SectionTitle({ children }: { children: string }) {
+export function SectionTitle({ children, action }: { children: string; action?: React.ReactNode }) {
     return (
-        <Cell span={8} className="px-6 pt-10 pb-8">
+        <Cell
+            span={8}
+            className={cn("px-6 pt-10 pb-8", Boolean(action) && "flex flex-wrap items-end justify-between gap-5")}
+        >
             <SectionHeading>{children}</SectionHeading>
+            {action}
         </Cell>
     );
 }

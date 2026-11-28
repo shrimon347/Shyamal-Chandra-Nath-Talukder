@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { ArticleBody } from "@/components/article/ArticleBody";
-import { SectionLink } from "@/components/layout/SectionLink";
 import { Cell } from "@/components/ui/Cell";
 import { Grid } from "@/components/ui/Grid";
 import { SectionIndex } from "@/components/ui/Section";
@@ -21,7 +20,6 @@ const backIcon = "size-4 transition-transform duration-200 group-hover/back:-tra
 
 export function ArticleDetail({ article }: { article: Article }) {
     const kind = articleKinds[article.kind];
-    const backHash = kind.backHref.replace("/", "") as `#${string}`;
     const headings = article.body.filter((block) => block.type === "h2");
     const related = getArticles(article.kind).filter((item) => item.slug !== article.slug);
 
@@ -30,10 +28,10 @@ export function ArticleDetail({ article }: { article: Article }) {
             {/* Title + key facts */}
             <Grid intro aria-label={article.title} className="border-b border-line">
                 <Cell span={4} className={cn("px-6 py-5", monoLabel)}>
-                    <SectionLink hash={backHash} className={backLink}>
+                    <Link href={kind.backHref} className={backLink}>
                         <ArrowLeft aria-hidden="true" className={backIcon} />
                         {kind.backLabel}
-                    </SectionLink>
+                    </Link>
                 </Cell>
                 <Cell span={8} className={cn("px-6 py-5 text-fg-muted", monoLabel)}>
                     {kind.label} · {article.meta}
@@ -105,10 +103,10 @@ export function ArticleDetail({ article }: { article: Article }) {
                 <Grid aria-label={`More ${kind.label.toLowerCase()}`} className="border-b border-line">
                     <SectionIndex>{`MORE ${kind.label}`}</SectionIndex>
                     <Cell span={8} className={cn("px-6 py-5 text-fg-muted", monoLabel)}>
-                        <SectionLink hash={backHash} className={backLink}>
+                        <Link href={kind.backHref} className={backLink}>
                             <ArrowLeft aria-hidden="true" className={backIcon} />
                             {kind.backLabel}
-                        </SectionLink>
+                        </Link>
                     </Cell>
                     {related.map((item) => (
                         <Cell key={item.slug} span={6} interactive>
