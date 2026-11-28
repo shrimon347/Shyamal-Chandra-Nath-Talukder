@@ -1,0 +1,188 @@
+// Every piece of text on the site. The admin panel edits these tables.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Tone {
+  paper
+  ink
+  accent
+}
+
+enum Icon {
+  model
+  trend
+  institution
+  chart
+  exchange
+  search
+}
+
+enum EmployerTone {
+  ink
+  mist
+}
+
+enum TimelineColor {
+  sage
+  sageLight
+  paper
+  white
+}
+
+enum ArticleKind {
+  research
+  blog
+}
+
+/// One row (id = 1): text that appears once on the site.
+model Site {
+  id                Int     @id @default(1)
+  // identity
+  fullName          String
+  shortName         String
+  initials          String
+  wordmark          String
+  roleLine          String
+  locationLine      String
+  email             String?
+  linkedinUrl       String
+  portraitUrl       String?
+  seoTitle          String
+  seoDescription    String
+  footerTagline     String
+  // hero
+  heroEyebrow       String
+  heroLine1         String
+  heroLine2         String
+  heroHighlight     String
+  heroIntro         String
+  heroButton        String
+  experienceYears   Int
+  experienceRange   String
+  experienceCaption String
+  // about: paragraphs split by a blank line, **bold** allowed
+  aboutBody         String
+  // career
+  careerStart       String
+  careerEnd         String
+  careerSummary     String
+  // research quote
+  quoteText         String
+  quoteAuthor       String
+  // contact
+  contactLead       String
+  contactHighlight  String
+}
+
+/// Header of each section; the top menu reads `index` from here.
+model SectionHeading {
+  key     String  @id
+  index   String
+  title   String
+  caption String?
+}
+
+model HeroStat {
+  id      Int    @id @default(autoincrement())
+  order   Int
+  label   String
+  /// A number like "05" counts up (digits set the padding); text like "PhD" shows as-is.
+  value   String
+  caption String
+}
+
+model Skill {
+  id    Int    @id @default(autoincrement())
+  order Int
+  name  String
+}
+
+model AboutFact {
+  id    Int    @id @default(autoincrement())
+  order Int
+  label String
+  value String
+  tone  Tone
+}
+
+model Expertise {
+  id    Int    @id @default(autoincrement())
+  order Int
+  title String
+  body  String
+  icon  Icon
+  tone  Tone
+}
+
+model TimelineSegment {
+  id     Int           @id @default(autoincrement())
+  order  Int
+  label  String
+  months Int
+  color  TimelineColor
+}
+
+model Employer {
+  id       Int          @id @default(autoincrement())
+  order    Int
+  short    String
+  name     String
+  meta     String
+  duration String
+  months   Int
+  tone     EmployerTone
+  skills   String
+  roles    Role[]
+}
+
+model Role {
+  id         Int      @id @default(autoincrement())
+  employerId Int
+  employer   Employer @relation(fields: [employerId], references: [id], onDelete: Cascade)
+  order      Int
+  title      String
+  period     String
+  current    Boolean  @default(false)
+}
+
+model Degree {
+  id         Int     @id @default(autoincrement())
+  order      Int
+  period     String
+  title      String
+  school     String
+  focus      String?
+  inProgress Boolean @default(false)
+}
+
+model ContactFact {
+  id    Int    @id @default(autoincrement())
+  order Int
+  label String
+  value String
+}
+
+model Article {
+  id        String      @id @default(cuid())
+  kind      ArticleKind
+  slug      String
+  order     Int
+  published Boolean     @default(true)
+  meta      String
+  title     String
+  excerpt   String
+  /// [{ label, value }]
+  details   Json
+  tags      String[]
+  /// [{ type: "p" | "h2" | "quote", text } | { type: "list", items }]
+  body      Json
+
+  @@unique([kind, slug])
+}
