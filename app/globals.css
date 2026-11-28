@@ -189,8 +189,9 @@
   --card-foreground: var(--fg);
   --popover: var(--raised);
   --popover-foreground: var(--fg);
-  --primary: var(--color-ink);
-  --primary-foreground: var(--color-paper);
+  /* lime with ink text, like the site's call-to-action buttons */
+  --primary: var(--color-accent-lime);
+  --primary-foreground: var(--color-ink);
   --secondary: var(--mist);
   --secondary-foreground: var(--fg);
   --muted: var(--mist);
@@ -222,16 +223,32 @@
 }
 
 .dark .admin {
-  /* on dark canvas the lime takes over as the primary colour, as on the site */
-  --primary: var(--color-accent-lime);
-  --primary-foreground: var(--color-ink);
   --ring: var(--color-accent-lime);
   --destructive: oklch(0.704 0.191 22.216);
+}
+
+/* Inside ink blocks the site's `accent` is lime again (Tick, text-accent), as on the landing page. */
+.admin .bg-ink {
+  --color-accent: var(--color-accent-lime);
 }
 
 @layer base {
   .admin,
   .admin * {
     @apply border-border outline-ring/50;
+  }
+
+  /* The landing page's type system: display headings, mono uppercase labels. */
+  .admin :is(h1, h2, h3, [data-slot="card-title"], [data-slot="dialog-title"], [data-slot="sheet-title"], [data-slot="alert-dialog-title"]) {
+    @apply font-display tracking-[-0.02em];
+  }
+  .admin :is([data-slot="field-label"], [data-slot="label"], [data-slot="table-head"], [data-slot="badge"], [data-slot="sidebar-group-label"], [data-slot="breadcrumb-list"]) {
+    @apply font-mono tracking-label uppercase;
+  }
+  .admin :is([data-slot="field-label"], [data-slot="label"], [data-slot="table-head"]) {
+    @apply text-xs;
+  }
+  .admin [data-slot="button"] {
+    @apply font-semibold;
   }
 }

@@ -18,6 +18,7 @@ import {
 import { ArrowUpDownIcon, EyeIcon, MoreHorizontalIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react";
 import { useMemo, useState } from "react";
 
+import { pad, PageHeader } from "@/components/admin/page-header";
 import { DeleteDialog, RecordDialog, RecordSheet } from "@/components/admin/RecordDialogs";
 import type { Relations } from "@/components/admin/RecordForm";
 import { Badge } from "@/components/admin/ui/badge";
@@ -32,7 +33,7 @@ import {
 import { Input } from "@/components/admin/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/admin/ui/native-select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/admin/ui/table";
-import { getTable, type TableKey } from "@/lib/admin/tables";
+import { getTable, tables, type TableKey } from "@/lib/admin/tables";
 
 type Row = Record<string, unknown>;
 type Modal = { kind: "create" | "edit" | "view" | "delete"; row: Row | null };
@@ -136,17 +137,19 @@ export function RecordsTable({ tableKey, rows, relations }: { tableKey: TableKey
 
     return (
         <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-                <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-2xl font-bold tracking-tight">{table.label}</h1>
-                    <p className="text-sm text-muted-foreground">{table.description}</p>
-                </div>
-                {!table.fixed && (
-                    <Button onClick={() => setModal({ kind: "create", row: null })}>
-                        <PlusIcon /> Add new
-                    </Button>
-                )}
-            </div>
+            <PageHeader
+                index={pad(Object.keys(tables).indexOf(tableKey) + 1)}
+                name={table.group}
+                title={table.label}
+                description={table.description}
+                action={
+                    !table.fixed && (
+                        <Button size="lg" onClick={() => setModal({ kind: "create", row: null })}>
+                            <PlusIcon /> Add new
+                        </Button>
+                    )
+                }
+            />
 
             <div className="flex flex-wrap items-center gap-2">
                 <div className="relative w-full sm:w-64">
@@ -175,7 +178,7 @@ export function RecordsTable({ tableKey, rows, relations }: { tableKey: TableKey
                 )}
             </div>
 
-            <div className="border bg-card">
+            <div className="border bg-background">
                 <Table>
                     <TableHeader>
                         {data.getHeaderGroups().map((group) => (
@@ -208,9 +211,9 @@ export function RecordsTable({ tableKey, rows, relations }: { tableKey: TableKey
                 </Table>
             </div>
 
-            <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs tracking-label text-muted-foreground uppercase">
                 <span>
-                    {data.getFilteredRowModel().rows.length} of {rows.length} rows
+                    {pad(data.getFilteredRowModel().rows.length)} of {pad(rows.length)} rows
                 </span>
                 <div className="flex items-center gap-2">
                     <span>

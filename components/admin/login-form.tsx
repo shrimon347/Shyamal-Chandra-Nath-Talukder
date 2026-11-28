@@ -30,7 +30,7 @@ export function LoginForm({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader className="text-center">
-          <CardTitle className="text-xl">Welcome back</CardTitle>
+          <CardTitle className="text-2xl font-bold tracking-[-0.03em]">Welcome back</CardTitle>
           <CardDescription>Sign in to edit the site</CardDescription>
         </CardHeader>
         <CardContent>

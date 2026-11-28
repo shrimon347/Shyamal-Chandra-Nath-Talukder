@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { RecordForm } from "@/components/admin/RecordForm";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/admin/ui/card";
-import { getTable, type TableKey } from "@/lib/admin/tables";
+import { pad, PageHeader } from "@/components/admin/page-header";
+import { getTable, tables, type TableKey } from "@/lib/admin/tables";
 
 /** One-row tables (Site text): too long for a modal, so the form sits on the page. */
 export function SingleRecordForm({ tableKey, values }: { tableKey: TableKey; values: Record<string, unknown> }) {
@@ -13,14 +13,9 @@ export function SingleRecordForm({ tableKey, values }: { tableKey: TableKey; val
     const router = useRouter();
 
     return (
-        <Card className="max-w-3xl">
-            <CardHeader>
-                <CardTitle>
-                    <h1 className="font-heading text-2xl font-bold">{table.label}</h1>
-                </CardTitle>
-                <CardDescription>{table.description}</CardDescription>
-            </CardHeader>
-            <CardContent>
+        <div className="flex flex-col gap-4">
+            <PageHeader index={pad(Object.keys(tables).indexOf(tableKey) + 1)} name={table.group} title={table.label} description={table.description} />
+            <div className="max-w-3xl border bg-background p-5 md:p-8">
                 <RecordForm
                     tableKey={tableKey}
                     id="1"
@@ -32,7 +27,7 @@ export function SingleRecordForm({ tableKey, values }: { tableKey: TableKey; val
                         router.refresh();
                     }}
                 />
-            </CardContent>
-        </Card>
+            </div>
+        </div>
     );
 }
