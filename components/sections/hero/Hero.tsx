@@ -81,9 +81,6 @@ export async function Hero() {
                                 {site.initials}
                             </span>
                         </Parallax>
-                        <span className="relative self-start bg-ink px-3 py-2 font-mono text-2xs tracking-label text-paper">
-                            [ADD HIGH-RES HEADSHOT]
-                        </span>
                     </>
                 )}
             </Cell>

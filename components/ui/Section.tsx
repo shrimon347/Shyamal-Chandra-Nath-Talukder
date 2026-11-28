@@ -35,14 +35,17 @@ export function SectionCaption({ children }: { children: React.ReactNode }) {
     );
 }
 
-/** Right-hand headline cell that sits beside a `SectionIndex`. */
-export function SectionTitle({ children, action }: { children: string; action?: React.ReactNode }) {
+/** Right-hand headline cell that sits beside a `SectionIndex`, with an optional mono caption above. */
+export function SectionTitle({ children, caption, action }: { children: string; caption?: string; action?: React.ReactNode }) {
     return (
         <Cell
             span={8}
             className={cn("px-6 pt-10 pb-8", Boolean(action) && "flex flex-wrap items-end justify-between gap-5")}
         >
-            <SectionHeading>{children}</SectionHeading>
+            <div className="flex flex-col gap-3">
+                {caption && <p className="font-mono text-[13px] tracking-label text-fg-muted">{caption}</p>}
+                <SectionHeading>{children}</SectionHeading>
+            </div>
             {action}
         </Cell>
     );

@@ -42,11 +42,13 @@ export async function Contact() {
                         className="max-w-240 font-display text-cta font-bold"
                     />
                     <Reveal className="flex flex-wrap gap-3">
-                        <Magnetic>
-                            <ButtonLink href={site.email ? `mailto:${site.email}` : "#contact"} size="lg" icon={Mail}>
-                                {site.email ?? "[email address]"}
-                            </ButtonLink>
-                        </Magnetic>
+                        {site.email && (
+                            <Magnetic>
+                                <ButtonLink href={`mailto:${site.email}`} size="lg" icon={Mail}>
+                                    {site.email}
+                                </ButtonLink>
+                            </Magnetic>
+                        )}
                         <Magnetic>
                             <ButtonLink
                                 href={site.linkedinUrl}

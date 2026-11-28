@@ -67,7 +67,7 @@ export async function Career() {
         <section id="career" className="cv-auto border-b border-line">
             <Grid as="div" className="border-b border-line">
                 <SectionIndex>{heading.index}</SectionIndex>
-                <SectionTitle>{heading.title}</SectionTitle>
+                <SectionTitle caption={heading.caption}>{heading.title}</SectionTitle>
             </Grid>
 
             <div className="relative flex flex-col gap-3.5 bg-ink px-5 py-8 text-paper md:px-8 md:py-9">

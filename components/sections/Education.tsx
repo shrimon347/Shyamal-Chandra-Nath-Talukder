@@ -17,6 +17,7 @@ function CurrentDegree({ degree }: { degree: Degree }) {
             </div>
             <h3 className={cn(heading, "text-[26px] leading-[1.05]")}>{degree.title}</h3>
             <div className="text-fog">{degree.school}</div>
+            {degree.focus && <div className="font-mono text-2xs text-fog-muted">{degree.focus}</div>}
         </Cell>
     );
 }
@@ -39,7 +40,7 @@ export async function Education() {
     return (
         <Grid id="education" className="cv-auto border-b border-line">
             <SectionIndex>{heading.index}</SectionIndex>
-            <SectionTitle>{heading.title}</SectionTitle>
+            <SectionTitle caption={heading.caption}>{heading.title}</SectionTitle>
 
             {education.map((degree) =>
                 degree.inProgress ? (

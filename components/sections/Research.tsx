@@ -17,6 +17,7 @@ export async function Research() {
         <Grid id="research" className="cv-auto border-b border-line">
             <SectionIndex>{heading.index}</SectionIndex>
             <SectionTitle
+                caption={heading.caption}
                 action={
                     <Link
                         href="/research"

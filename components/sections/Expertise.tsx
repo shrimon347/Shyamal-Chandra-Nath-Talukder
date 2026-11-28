@@ -20,7 +20,7 @@ export async function Expertise() {
     return (
         <Grid id="expertise" className="cv-auto border-b border-line">
             <SectionIndex>{heading.index}</SectionIndex>
-            <SectionTitle>{heading.title}</SectionTitle>
+            <SectionTitle caption={heading.caption}>{heading.title}</SectionTitle>
 
             {expertise.map((item, index) => {
                 const styles = toneStyles[item.tone];

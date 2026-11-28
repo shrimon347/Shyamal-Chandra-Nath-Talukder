@@ -17,6 +17,7 @@ export async function Blog() {
         <Grid id="blog" className="border-b border-line">
             <SectionIndex>{heading.index}</SectionIndex>
             <SectionTitle
+                caption={heading.caption}
                 action={
                     <Link
                         href="/blog"

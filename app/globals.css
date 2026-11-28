@@ -181,6 +181,8 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --font-heading: var(--font-display);
+  /* the site's lime, for admin spots where `accent` means the hover grey */
+  --color-lime: var(--color-accent-lime);
 }
 
 body:has(.admin) {

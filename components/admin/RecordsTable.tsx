@@ -19,7 +19,8 @@ import { ArrowUpDownIcon, EyeIcon, MoreHorizontalIcon, PencilIcon, PlusIcon, Sea
 import { useMemo, useState } from "react";
 
 import { pad, PageHeader } from "@/components/admin/page-header";
-import { DeleteDialog, RecordDialog, RecordSheet } from "@/components/admin/RecordDialogs";
+import { DeleteDialog, RecordDialog } from "@/components/admin/RecordDialogs";
+import { RecordSheet } from "@/components/admin/RecordSheet";
 import type { Relations } from "@/components/admin/RecordForm";
 import { Badge } from "@/components/admin/ui/badge";
 import { Button } from "@/components/admin/ui/button";
@@ -236,7 +237,16 @@ export function RecordsTable({ tableKey, rows, relations }: { tableKey: TableKey
                 values={modal?.kind === "edit" && modalRow ? modalRow : newValues}
                 relations={relations}
             />
-            <RecordSheet table={table} open={modal?.kind === "view"} onOpenChange={close} row={modalRow} relations={relations} />
+            <RecordSheet
+                table={table}
+                open={modal?.kind === "view"}
+                onOpenChange={close}
+                row={modalRow}
+                relations={relations}
+                name={modalRow ? nameOf(modalRow) : ""}
+                index={pad(Object.keys(tables).indexOf(tableKey) + 1)}
+                onEdit={() => setModal({ kind: "edit", row: modalRow })}
+            />
             <DeleteDialog
                 table={table}
                 open={modal?.kind === "delete"}
