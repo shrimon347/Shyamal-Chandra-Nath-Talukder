@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- SCNT monogram, as on the homepage preloader: lime on ink, square corners -->
+  <rect width="32" height="32" fill="#0e3b34"/>
+  <g fill="#d4f25a" font-family="'Bricolage Grotesque','Arial Black','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="900" letter-spacing="-0.5" text-anchor="middle">
+    <text x="16" y="14">SC</text>
+    <text x="16" y="27.5">NT</text>
+  </g>
+</svg>
