@@ -1,6 +1,7 @@
 "use client"
 
-import { useActionState, useEffect } from "react"
+import { useActionState, useEffect, useState } from "react"
+import { EyeIcon, EyeOffIcon } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "cn"
 
@@ -20,6 +21,12 @@ import {
   FieldLabel,
 } from "@/components/admin/ui/field"
 import { Input } from "@/components/admin/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/admin/ui/input-group"
 import { Spinner } from "@/components/admin/ui/spinner"
 
 export function LoginForm({
@@ -27,6 +34,7 @@ export function LoginForm({
   ...props
 }: React.ComponentProps<"div">) {
   const [state, action, pending] = useActionState(login, undefined)
+  const [showPassword, setShowPassword] = useState(false)
 
   useEffect(() => {
     if (state?.error) toast.error(state.error)
@@ -54,14 +62,26 @@ export function LoginForm({
               </Field>
               <Field data-invalid={Boolean(state?.error) || undefined}>
                 <FieldLabel htmlFor="password">Password</FieldLabel>
-                <Input
-                  id="password"
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  aria-invalid={Boolean(state?.error) || undefined}
-                  required
-                />
+                <InputGroup>
+                  <InputGroupInput
+                    id="password"
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    aria-invalid={Boolean(state?.error) || undefined}
+                    required
+                  />
+                  <InputGroupAddon align="inline-end">
+                    <InputGroupButton
+                      size="icon-xs"
+                      onClick={() => setShowPassword((shown) => !shown)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      aria-pressed={showPassword}
+                    >
+                      {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+                    </InputGroupButton>
+                  </InputGroupAddon>
+                </InputGroup>
                 {state?.error && <FieldError>{state.error}</FieldError>}
               </Field>
               <Field>
