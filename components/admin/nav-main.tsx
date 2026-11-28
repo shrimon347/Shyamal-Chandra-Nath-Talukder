@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useState } from "react"
 import { ChevronRightIcon } from "lucide-react"
 
 import {
@@ -31,6 +32,8 @@ export function NavMain({
 }) {
   const pathname = usePathname()
   const isActive = (url: string) => pathname === url || pathname.startsWith(`${url}/`)
+  // Controlled: a group follows the current page until the user opens or closes it.
+  const [toggled, setToggled] = useState<Record<string, boolean>>({})
 
   return (
     <SidebarGroup>
@@ -51,7 +54,8 @@ export function NavMain({
           return (
             <Collapsible
               key={item.title}
-              defaultOpen={groupActive}
+              open={toggled[item.title] ?? groupActive}
+              onOpenChange={(open) => setToggled((prev) => ({ ...prev, [item.title]: open }))}
               className="group/collapsible"
               render={<SidebarMenuItem />}
             >
