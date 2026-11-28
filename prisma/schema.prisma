@@ -186,3 +186,12 @@ model Article {
 
   @@unique([kind, slug])
 }
+
+/// Admin accounts. The password is stored only as a scrypt hash.
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
