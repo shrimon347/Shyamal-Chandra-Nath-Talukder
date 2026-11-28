@@ -193,5 +193,19 @@ model User {
   email        String   @unique
   name         String
   passwordHash String
+  /// Part of every login cookie; bumping it (on a password change) logs out all old sessions.
+  sessionVersion Int    @default(0)
   createdAt    DateTime @default(now())
+}
+
+/// Failed admin logins, for the lockout. Rows older than a day are deleted on each login.
+model LoginAttempt {
+  id        Int      @id @default(autoincrement())
+  email     String
+  /// HMAC of the IP address, so the raw IP is never stored.
+  ipHash    String
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ipHash, createdAt])
 }

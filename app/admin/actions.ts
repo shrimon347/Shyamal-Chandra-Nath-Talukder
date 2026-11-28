@@ -1,12 +1,13 @@
 "use server";
 
 import { updateTag } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { delegate, toId } from "@/lib/admin/records";
 import { parseRecord } from "@/lib/admin/parse";
 import { getTable } from "@/lib/admin/tables";
-import { endSession, hashPassword, requireUser, startSession, verifyPassword } from "@/lib/auth";
+import { endSession, hashIp, hashPassword, requireUser, startSession, verifyPassword } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { Prisma } from "@/lib/generated/prisma/client";
 
@@ -16,15 +17,37 @@ export type FormState = { error?: string; ok?: boolean } | undefined;
 // Made on first login, not at import: random bytes are not allowed while pages prerender.
 let dummyHash: string | undefined;
 
+const LOCKOUT_MINUTES = 15;
+const MAX_FAILS_PER_EMAIL = 10;
+const MAX_FAILS_PER_IP = 30;
+
 export async function login(_: FormState, form: FormData): Promise<FormState> {
-    const email = String(form.get("email") ?? "").trim().toLowerCase();
+    const email = String(form.get("email") ?? "").trim().toLowerCase().slice(0, 254);
     const password = String(form.get("password") ?? "");
+    const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const ipHash = hashIp(ip);
+
+    // Lockout: too many recent failures for this email or from this IP stop further guesses.
+    // shortcut: an attacker can also lock the real admin out for 15 minutes by failing on purpose; fine for one admin, revisit if that happens
+    const since = new Date(Date.now() - LOCKOUT_MINUTES * 60_000);
+    const [emailFails, ipFails] = await Promise.all([
+        db.loginAttempt.count({ where: { email, createdAt: { gte: since } } }),
+        db.loginAttempt.count({ where: { ipHash, createdAt: { gte: since } } }),
+    ]);
+    if (emailFails >= MAX_FAILS_PER_EMAIL || ipFails >= MAX_FAILS_PER_IP) {
+        return { error: `Too many failed attempts. Try again in ${LOCKOUT_MINUTES} minutes.` };
+    }
+
     const user = email ? await db.user.findUnique({ where: { email } }) : null;
-    // shortcut: no login rate limit, add one if the site starts seeing brute-force attempts
     if (!verifyPassword(password, user?.passwordHash ?? (dummyHash ??= hashPassword("dummy-password"))) || !user) {
+        await db.loginAttempt.create({ data: { email, ipHash } });
         return { error: "Wrong email or password." };
     }
-    await startSession(user.id);
+
+    await db.loginAttempt.deleteMany({
+        where: { OR: [{ email }, { createdAt: { lt: new Date(Date.now() - 24 * 3600_000) } }] },
+    });
+    await startSession(user.id, user.sessionVersion);
     redirect("/admin");
 }
 
@@ -43,7 +66,7 @@ function dbErrorMessage(error: unknown): string | null {
 
 /** `id` is null when creating a row. Both bound args come from the client, so both are checked. */
 export async function saveRecord(tableKey: string, id: string | null, _: FormState, form: FormData): Promise<FormState> {
-    await requireUser();
+    const me = await requireUser();
     const table = getTable(tableKey);
     if (!table) return { error: "Unknown table." };
     if (id === null && (table.single || table.fixed)) return { error: "Rows can't be added to this table." };
@@ -53,7 +76,12 @@ export async function saveRecord(tableKey: string, id: string | null, _: FormSta
     const parsed = parseRecord(table, form, id === null);
     const { data } = parsed;
     if (!data) return { error: parsed.error };
-    if (typeof data.passwordHash === "string") data.passwordHash = hashPassword(data.passwordHash);
+    const passwordChanged = typeof data.passwordHash === "string";
+    if (passwordChanged) {
+        data.passwordHash = hashPassword(data.passwordHash as string);
+        // A new password ends every existing session of that user.
+        if (where) data.sessionVersion = { increment: 1 };
+    }
 
     try {
         if (where) await delegate(table.key).update({ where, data });
@@ -62,6 +90,12 @@ export async function saveRecord(tableKey: string, id: string | null, _: FormSta
         const message = dbErrorMessage(error);
         if (message) return { error: message };
         throw error;
+    }
+
+    // Changing your own password would log you out too; start a fresh session instead.
+    if (passwordChanged && table.key === "user" && where?.id === me.id) {
+        const user = await db.user.findUnique({ where: { id: me.id }, select: { sessionVersion: true } });
+        if (user) await startSession(me.id, user.sessionVersion);
     }
 
     updateTag("content");

@@ -15,7 +15,8 @@ async function main() {
     const passwordHash = hashPassword(password);
     const user = await db.user.upsert({
         where: { email: email.toLowerCase() },
-        update: { passwordHash },
+        // A reset password also ends every existing session.
+        update: { passwordHash, sessionVersion: { increment: 1 } },
         create: { email: email.toLowerCase(), name, passwordHash },
     });
     console.log(`Admin ready: ${user.email}`);
