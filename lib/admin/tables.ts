@@ -33,6 +33,7 @@ export type Field = {
 
 export type Table = {
     label: string;
+    description: string;
     group: string;
     fields: Field[];
     /** Columns shown in the list view. */
@@ -52,6 +53,7 @@ const order: Field = { name: "order", label: "Order", type: "number", hint: "Low
 
 export const tables = {
     site: {
+        description: "Text that appears once: name, hero, about, contact and search engine details.",
         label: "Site text",
         group: "Content",
         single: true,
@@ -90,6 +92,7 @@ export const tables = {
         ],
     },
     sectionHeading: {
+        description: "The index label, title and caption at the top of each section.",
         label: "Section headings",
         group: "Content",
         fixed: true,
@@ -104,6 +107,7 @@ export const tables = {
         ],
     },
     heroStat: {
+        description: "The numbered stat boxes under the hero.",
         label: "Hero stats",
         group: "Hero",
         columns: ["order", "label", "value"],
@@ -115,12 +119,14 @@ export const tables = {
         ],
     },
     skill: {
+        description: "Skills in the scrolling ticker under the hero.",
         label: "Skills (marquee)",
         group: "Hero",
         columns: ["order", "name"],
         fields: [order, { name: "name", label: "Skill", type: "text" }],
     },
     aboutFact: {
+        description: "The fact boxes beside the About text.",
         label: "About facts",
         group: "About",
         columns: ["order", "label", "value"],
@@ -132,6 +138,7 @@ export const tables = {
         ],
     },
     expertise: {
+        description: "The six cards in the Expertise section.",
         label: "Expertise cards",
         group: "Expertise",
         columns: ["order", "title", "tone"],
@@ -144,6 +151,7 @@ export const tables = {
         ],
     },
     timelineSegment: {
+        description: "Segments of the career bar; months set each width.",
         label: "Career timeline bar",
         group: "Career",
         columns: ["order", "label", "months"],
@@ -155,6 +163,7 @@ export const tables = {
         ],
     },
     employer: {
+        description: "Employer columns in the Career section.",
         label: "Employers",
         group: "Career",
         columns: ["order", "short", "name"],
@@ -170,6 +179,7 @@ export const tables = {
         ],
     },
     role: {
+        description: "Job titles listed under each employer.",
         label: "Roles",
         group: "Career",
         columns: ["employerId", "order", "title", "current"],
@@ -182,6 +192,7 @@ export const tables = {
         ],
     },
     degree: {
+        description: "Degree cards in the Education section.",
         label: "Education",
         group: "Education",
         columns: ["order", "title", "period"],
@@ -195,12 +206,14 @@ export const tables = {
         ],
     },
     contactFact: {
+        description: "The facts row in the contact footer.",
         label: "Contact facts",
         group: "Contact",
         columns: ["order", "label", "value"],
         fields: [order, { name: "label", label: "Label", type: "text" }, { name: "value", label: "Value", type: "text" }],
     },
     article: {
+        description: "Research items and blog posts, with their detail pages.",
         label: "Research & blog",
         group: "Articles",
         idKind: "string",
@@ -219,6 +232,7 @@ export const tables = {
         ],
     },
     user: {
+        description: "People who can log in to this admin panel.",
         label: "Admin users",
         group: "Settings",
         ordered: false,

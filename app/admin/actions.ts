@@ -3,24 +3,25 @@
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { delegate, listHref, toId } from "@/lib/admin/records";
+import { delegate, toId } from "@/lib/admin/records";
 import { parseRecord } from "@/lib/admin/parse";
 import { getTable } from "@/lib/admin/tables";
 import { endSession, hashPassword, requireUser, startSession, verifyPassword } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { Prisma } from "@/lib/generated/prisma/client";
 
-export type FormState = { error?: string } | undefined;
+export type FormState = { error?: string; ok?: boolean } | undefined;
 
 // Used when the email is unknown, so a wrong email takes as long as a wrong password.
-const DUMMY_HASH = hashPassword("dummy-password");
+// Made on first login, not at import: random bytes are not allowed while pages prerender.
+let dummyHash: string | undefined;
 
 export async function login(_: FormState, form: FormData): Promise<FormState> {
     const email = String(form.get("email") ?? "").trim().toLowerCase();
     const password = String(form.get("password") ?? "");
     const user = email ? await db.user.findUnique({ where: { email } }) : null;
     // shortcut: no login rate limit, add one if the site starts seeing brute-force attempts
-    if (!verifyPassword(password, user?.passwordHash ?? DUMMY_HASH) || !user) {
+    if (!verifyPassword(password, user?.passwordHash ?? (dummyHash ??= hashPassword("dummy-password"))) || !user) {
         return { error: "Wrong email or password." };
     }
     await startSession(user.id);
@@ -64,7 +65,7 @@ export async function saveRecord(tableKey: string, id: string | null, _: FormSta
     }
 
     updateTag("content");
-    redirect(listHref(table));
+    return { ok: true };
 }
 
 export async function deleteRecord(tableKey: string, id: string): Promise<FormState> {
@@ -88,5 +89,5 @@ export async function deleteRecord(tableKey: string, id: string): Promise<FormSt
     }
 
     updateTag("content");
-    return undefined;
+    return { ok: true };
 }

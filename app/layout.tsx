@@ -3,7 +3,6 @@ import { Bricolage_Grotesque, IBM_Plex_Mono, Manrope } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-import { Providers } from "@/components/providers/Providers";
 import { themeInitScript } from "@/lib/theme";
 
 const bricolage = Bricolage_Grotesque({
@@ -40,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
             </head>
             <body className="min-h-screen">
-                <Providers>{children}</Providers>
+                {children}
             </body>
         </html>
     );

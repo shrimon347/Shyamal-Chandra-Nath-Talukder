@@ -148,9 +148,9 @@
 }
 
 /*
- * Admin panel (shadcn/ui). Its tokens live only inside `.admin`, so the public
- * site keeps its own `accent`, radius and borders. Utilities read
- * `var(--color-*)`, so overriding the variable inside `.admin` is enough.
+ * Admin panel (shadcn/ui). shadcn's tokens are mapped onto the site's own
+ * palette and live only inside `.admin`, so the public site is untouched.
+ * Utilities read `var(--color-*)`, so overriding a variable inside `.admin` is enough.
  */
 @theme inline {
   --color-black: #000;
@@ -171,54 +171,62 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-heading: var(--font-display);
 }
 
 .admin {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --color-accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: var(--canvas);
+  --foreground: var(--fg);
+  --card: var(--raised);
+  --card-foreground: var(--fg);
+  --popover: var(--raised);
+  --popover-foreground: var(--fg);
+  --primary: var(--color-ink);
+  --primary-foreground: var(--color-paper);
+  --secondary: var(--mist);
+  --secondary-foreground: var(--fg);
+  --muted: var(--mist);
+  --muted-foreground: var(--fg-muted);
+  --color-accent: var(--canvas-hover);
+  --accent-foreground: var(--fg);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --radius: 0.625rem;
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  @apply min-h-dvh bg-background text-foreground;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--color-ink);
+  /* the site is square-cornered */
+  --radius: 0rem;
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+  --radius-2xl: 0rem;
+  /* sidebar: the site's ink block with lime highlights */
+  --sidebar: var(--color-ink);
+  --sidebar-foreground: var(--color-paper);
+  --sidebar-primary: var(--color-accent-lime);
+  --sidebar-primary-foreground: var(--color-ink);
+  --sidebar-accent: rgb(238 242 240 / 0.1);
+  --sidebar-accent-foreground: var(--color-paper);
+  --sidebar-border: var(--color-line-inverse);
+  --sidebar-ring: var(--color-accent-lime);
+  --color-accent-lime: #d4f25a;
+  @apply min-h-dvh bg-background font-sans text-foreground;
 }
 
 .dark .admin {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --color-accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* on dark canvas the lime takes over as the primary colour, as on the site */
+  --primary: var(--color-accent-lime);
+  --primary-foreground: var(--color-ink);
+  --ring: var(--color-accent-lime);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
 }
 
 @layer base {

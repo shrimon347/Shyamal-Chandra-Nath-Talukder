@@ -28,10 +28,6 @@ export function toId(table: Table, raw: string): Record<string, number | string>
     return Number.isInteger(id) && id > 0 ? { [idFieldOf(table)]: id } : null;
 }
 
-export function listHref(table: Table & { key: TableKey }): string {
-    return table.single ? `/admin/${table.key}/1` : `/admin/${table.key}`;
-}
-
 /** Only the configured columns: never `passwordHash`. */
 export function selectOf(table: Table, names: string[]): Record<string, true> {
     const select: Record<string, true> = { [idFieldOf(table)]: true };

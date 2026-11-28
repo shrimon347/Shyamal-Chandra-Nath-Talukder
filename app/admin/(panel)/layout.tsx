@@ -1,52 +1,26 @@
-import Link from "next/link";
-import { ExternalLink, LogOut } from "lucide-react";
+import { Suspense } from "react";
 
-import { logout } from "@/app/admin/actions";
-import { Button, buttonVariants } from "@/components/admin/ui/button";
-import { Separator } from "@/components/admin/ui/separator";
-import { tables } from "@/lib/admin/tables";
+import { AppSidebar } from "@/components/admin/app-sidebar";
+import { PageSkeleton } from "@/components/admin/page-skeleton";
+import { SiteHeader } from "@/components/admin/site-header";
+import { SidebarInset, SidebarProvider } from "@/components/admin/ui/sidebar";
 import { requireUser } from "@/lib/auth";
-
-const groups = Object.entries(tables).reduce<Record<string, { key: string; label: string }[]>>((acc, [key, table]) => {
-    (acc[table.group] ??= []).push({ key, label: table.label });
-    return acc;
-}, {});
+import { db } from "@/lib/db";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+    // Login check first: it marks the request dynamic before any database work starts.
     const user = await requireUser();
+    const site = await db.site.findUnique({ where: { id: 1 }, select: { initials: true, shortName: true } });
 
     return (
-        <div className="flex min-h-dvh flex-col md:flex-row">
-            <aside className="flex shrink-0 flex-col gap-4 border-b bg-muted/40 p-4 md:w-60 md:border-r md:border-b-0">
-                <Link href="/admin" className="text-base font-semibold">
-                    Site admin
-                </Link>
-                <nav className="flex flex-col gap-3 text-sm">
-                    {Object.entries(groups).map(([group, items]) => (
-                        <div key={group} className="flex flex-col gap-1">
-                            <div className="text-xs font-medium text-muted-foreground">{group}</div>
-                            {items.map((item) => (
-                                <Link key={item.key} href={`/admin/${item.key}`} className="rounded-md px-2 py-1 hover:bg-accent">
-                                    {item.label}
-                                </Link>
-                            ))}
-                        </div>
-                    ))}
-                </nav>
-                <Separator />
-                <div className="flex flex-col gap-2 text-sm">
-                    <span className="truncate text-muted-foreground">{user.email}</span>
-                    <Link href="/" target="_blank" className={buttonVariants({ variant: "outline", size: "sm" })}>
-                        <ExternalLink /> View site
-                    </Link>
-                    <form action={logout}>
-                        <Button type="submit" variant="ghost" size="sm" className="w-full">
-                            <LogOut /> Log out
-                        </Button>
-                    </form>
+        <SidebarProvider>
+            <AppSidebar user={user} brand={{ initials: site?.initials ?? "SCT", name: site?.shortName ?? "Site" }} />
+            <SidebarInset>
+                <SiteHeader />
+                <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
+                    <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
                 </div>
-            </aside>
-            <main className="min-w-0 flex-1 p-6 md:p-10">{children}</main>
-        </div>
+            </SidebarInset>
+        </SidebarProvider>
     );
 }

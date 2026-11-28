@@ -9,7 +9,6 @@
  */
 import { useMemo } from "react";
 import dynamic from "next/dynamic";
-import { usePathname } from "next/navigation";
 import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
 import { ReactLenis } from "lenis/react";
 import type { LenisOptions } from "lenis";
@@ -26,7 +25,6 @@ const ScrollProgress = dynamic(
 
 export function Providers({ children }: { children: React.ReactNode }) {
     const reduceMotion = useShouldReduceMotion();
-    const isAdmin = usePathname().startsWith("/admin");
 
     const lenisOptions = useMemo<LenisOptions>(
         () => ({
@@ -37,9 +35,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
         }),
         [reduceMotion],
     );
-
-    // The admin panel needs none of the site's motion: no preloader, smooth scroll or progress bar.
-    if (isAdmin) return children;
 
     return (
         <ReactLenis root options={lenisOptions}>

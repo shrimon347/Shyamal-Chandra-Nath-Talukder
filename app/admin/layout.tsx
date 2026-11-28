@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { PageSkeleton } from "@/components/admin/page-skeleton";
+import { Toaster } from "@/components/admin/ui/sonner";
+
 export const metadata: Metadata = {
     title: "Admin",
     robots: { index: false, follow: false },
@@ -10,7 +13,16 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
     return (
         <div className="admin">
-            <Suspense fallback={<p className="p-8 text-sm text-muted-foreground">Loading…</p>}>{children}</Suspense>
+            <Suspense
+                fallback={
+                    <div className="p-6">
+                        <PageSkeleton />
+                    </div>
+                }
+            >
+                {children}
+            </Suspense>
+            <Toaster richColors position="top-right" />
         </div>
     );
 }
